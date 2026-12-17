@@ -7,7 +7,9 @@
 // - /img/<hash>: content-addressed, so cached for a year (the route already says so).
 // - robots.txt, sitemap.xml: cached an hour.
 // - Any POST from a signed-in browser (an admin save) clears the page copies in that data centre.
+import { neon } from '@neondatabase/serverless';
 import handler from '../.open-next/worker.js';
+import { COUNT_VISIT_SQL, visitOf } from './visit.mjs';
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from '../.open-next/worker.js';
 
 const SESSION_COOKIE = 'cc_session';
@@ -28,6 +30,15 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const cache = caches.default;
+
+    if (url.pathname === '/api/visit') {
+      const visit = request.method === 'POST' && Number(request.headers.get('content-length') ?? 0) <= 4 ? visitOf(request, await request.text()) : null;
+      // After the response, and quiet on failure: counting must never slow or break a page.
+      if (visit && env.DATABASE_URL) {
+        ctx.waitUntil(neon(env.DATABASE_URL).query(COUNT_VISIT_SQL, [visit.arrival]).catch((err) => console.error('[visit] not counted:', err)));
+      }
+      return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+    }
 
     if (request.method === 'POST' && hasSession(request)) {
       const response = await handler.fetch(request, env, ctx);

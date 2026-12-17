@@ -55,6 +55,10 @@ export default function PrivacyPage() {
         Visitors get no tracking, advertising or analytics cookies. A sign-in cookie is only set for the business owner
         when they log in to edit the site.
       </p>
+      <p className="mt-2 text-ink/80">
+        We do count how many times the website is opened each day. It is only a number: nothing about you or your device is
+        kept with it.
+      </p>
 
       <h2 className={h2}>How long we keep it</h2>
       <p className="mt-2 text-ink/80">

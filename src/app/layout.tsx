@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import './globals.css';
 import { EditModeProvider } from '@/components/EditMode';
+import { VisitBeacon } from '@/components/VisitBeacon';
 import { getAdmin } from '@/lib/auth/session';
 import { getOverrides } from '@/lib/content/store';
 import { isLocale } from '@/lib/content/shared';
@@ -46,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <EditModeProvider locale={locale} overrides={overrides} canEdit={canEdit}>
           {children}
         </EditModeProvider>
+        {canEdit ? null : <VisitBeacon />}
       </body>
     </html>
   );

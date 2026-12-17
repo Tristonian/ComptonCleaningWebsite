@@ -21,3 +21,4 @@ To add one: copy an existing file, take the next number, add a row above.
 | [0010](0010-templates-overrides-and-plain-text-email.md) | Templates: overrides-only per field, off means gone, emails stay plain text | Accepted |
 | [0011](0011-calendar-call-hours-and-earnings.md) | Calendar and call hours (the public Call button follows them), Earnings reports with `paid_on` | Accepted |
 | [0012](0012-route-planner-in-this-repo.md) | Route planner built here: Mapbox Matrix drive times, exact/2-opt solver, falls back to estimates | Accepted |
+| [0014](0014-visit-counts-and-stats-feed.md) | Visits counted as plain daily totals in the Worker; a counts-only feed for Tristan's dashboard | Accepted |
